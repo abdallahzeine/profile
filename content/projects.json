@@ -49,15 +49,20 @@
       "priority": 5,
       "description": "Hospitality Management Platform. Elevating guest experiences through digital solutions.",
       "highlights": [
-        "Charity and hospitality event scheduling system for managing Umrah and Hajj visitor events, developed for a first customer."
+        "Charity and hospitality event scheduling system for managing Umrah and Hajj visitor events, developed for a client.",
+        "Added PWA support for install on phones, notifications, saved user state, and offline preview.",
+        "Deployed the full project on a Hostinger VPS using NGINX and Docker."
       ],
-      "tags": ["Django", "HTMX", "JS", "Tailwind", "PostgreSQL"],
+      "tags": ["Django", "HTMX", "JS", "Tailwind", "PostgreSQL", "PWA", "Docker", "Nginx"],
       "icons": [
         { "icon": "SiDjango", "title": "Django" },
         { "icon": "SiHtmx", "title": "HTMX" },
         { "icon": "SiJavascript", "title": "JavaScript" },
         { "icon": "SiTailwindcss", "title": "Tailwind CSS" },
-        { "icon": "SiPostgresql", "title": "PostgreSQL" }
+        { "icon": "SiPostgresql", "title": "PostgreSQL" },
+        { "icon": "SiPwa", "title": "PWA" },
+        { "icon": "SiDocker", "title": "Docker" },
+        { "icon": "SiNginx", "title": "Nginx" }
       ],
       "image": "/images/projects/hfawa/banner.png",
       "imageLayout": "logo",
@@ -120,11 +125,14 @@
       "priority": 1,
       "description": "Document digitization system that converts Arabic paper documents into structured digital information.",
       "highlights": [
-        "Improved VLM output accuracy with contextual guidance and document-element organization before extraction."
+        "Improved VLM output accuracy with contextual guidance and document-element organization before extraction.",
+        "Used PyTorch for model development and fine-tuning, with a Streamlit demo showing how the system works."
       ],
-      "tags": ["Python", "OCR", "VLM", "Document AI"],
+      "tags": ["Python", "PyTorch", "Streamlit", "OCR", "VLM", "Document AI"],
       "icons": [
         { "icon": "SiPython", "title": "Python" },
+        { "icon": "SiPytorch", "title": "PyTorch" },
+        { "icon": "SiStreamlit", "title": "Streamlit" },
         { "icon": "SiHuggingface", "title": "Hugging Face" }
       ],
       "image": null,
@@ -154,11 +162,14 @@
       "description": "AI interview simulation platform with turn-based interviews and voice analysis.",
       "highlights": [
         "Selected as the first project to be presented at my university's Job Fair Day.",
-        "Worked as a backend team member."
+        "Worked as a backend team member.",
+        "Built with FastAPI for the AI and service layers, and LangChain for tool use, short-term memory, and agent orchestration."
       ],
-      "tags": ["Python", "AI", "Voice Analysis", "Backend"],
+      "tags": ["Python", "FastAPI", "LangChain", "Voice Analysis", "Backend"],
       "icons": [
-        { "icon": "SiPython", "title": "Python" }
+        { "icon": "SiPython", "title": "Python" },
+        { "icon": "SiFastapi", "title": "FastAPI" },
+        { "icon": "SiLangchain", "title": "LangChain" }
       ],
       "image": null,
       "gallery": [],

@@ -15,7 +15,12 @@
       { "name": "Tailwind CSS", "icon": "SiTailwindcss", "className": "text-cyan-400" },
       { "name": "React", "icon": "SiReact", "className": "text-cyan-500" },
       { "name": "Streamlit", "icon": "FaLaptopCode", "className": "text-red-500" },
-      { "name": "REST APIs", "icon": "FaLaptopCode", "className": "text-slate-500" }
+      { "name": "REST APIs", "icon": "FaLaptopCode", "className": "text-slate-500" },
+      { "name": "Flask", "icon": "SiFlask", "className": "text-slate-500" },
+      { "name": "PWA", "icon": "SiPwa", "className": "text-violet-500" },
+      { "name": "PostgreSQL", "icon": "SiPostgresql", "className": "text-blue-600" },
+      { "name": "Supabase", "icon": "SiSupabase", "className": "text-emerald-500" },
+      { "name": "SQLAlchemy", "icon": "SiSqlalchemy", "className": "text-red-500" }
     ],
     "AI & Data Science": [
       { "name": "PyTorch", "icon": "SiPytorch", "className": "text-orange-600" },
@@ -25,6 +30,7 @@
       { "name": "RAG Pipelines", "icon": "SiLangchain", "className": "text-emerald-500" },
       { "name": "Agent Workflows", "icon": "FaLaptopCode", "className": "text-indigo-500" },
       { "name": "Transformers", "icon": "SiHuggingface", "className": "text-yellow-500" },
+      { "name": "LangChain", "icon": "SiLangchain", "className": "text-emerald-500" },
       { "name": "LangGraph", "icon": "SiLangchain", "className": "text-emerald-500" },
       { "name": "OCR Pipelines", "icon": "FaLaptopCode", "className": "text-blue-500" },
       { "name": "Matplotlib", "icon": "FaChartLine", "className": "text-slate-500" }
@@ -53,10 +59,32 @@
       "period": "Oct 2022 - Jun 2026",
       "location": "Amman, Jordan",
       "program": "Data Sciences & Artificial Intelligence",
-      "tags": ["GPA 3.67 / 4.0", "Senior Year"]
+      "tags": ["GPA 3.67 / 4.0"]
     }
   ],
   "experience": [
+    {
+      "title": "AI Automation & Systems Integration Engineer",
+      "company": "Al Manazel Thaki",
+      "type": "Full-time",
+      "period": "Oct 2026 - Present",
+      "location": "Jeddah, Saudi Arabia",
+      "active": true,
+      "details": [
+        "Design and implement AI workflows that automate manual business processes, and deploy and integrate CCTV/DVR, network, ICT and smart-home systems for Saudi market clients, from installation through to technical support and handover."
+      ]
+    },
+    {
+      "title": "AI Engineer Intern",
+      "company": "AI-Makers",
+      "type": "Internship",
+      "period": "Aug 2026 - Oct 2026",
+      "location": "Remote",
+      "active": false,
+      "details": [
+        "Built an NL-to-SQL agent with a prompt-chained pipeline, then evaluated its generated queries and iteratively refined the system prompt with sub-agent-assisted tuning to improve output quality."
+      ]
+    },
     {
       "title": "AI Developer Intern",
       "company": "Optimum Partners Global",
@@ -65,7 +93,8 @@
       "location": "Jordan - On-site",
       "active": false,
       "details": [
-        "Led a team of 14 AI interns by organizing project flow, assigning tasks, and coordinating execution across the team."
+        "Completed a training program of hands-on projects using LangChain, Hugging Face, FastAPI, Flask, SQLAlchemy, PostgreSQL, and Supabase, including building a simple RAG system.",
+        "Led the AI team on the capstone project, a bus tracking system: developed new features and reviewed and merged pull requests."
       ]
     },
     {
@@ -97,14 +126,14 @@
       "className": "text-red-500",
       "title": "Huawei ICT Competition",
       "subtitle": "Participant • Huawei",
-      "date": "May 2025"
+      "date": "Nov 2025"
     },
     {
       "icon": "FaLaptopCode",
       "className": "text-violet-500",
       "title": "Modelathon Competition",
       "subtitle": "Participant • IEEE Jordan Section",
-      "date": "Mar 2025"
+      "date": "May 2025"
     }
   ],
   "certifications": [

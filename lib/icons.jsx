@@ -10,7 +10,8 @@ import {
   SiPostgresql, SiDjango, SiReact, SiTailwindcss, SiPytorch, SiGit,
   SiGithub, SiTensorflow, SiLangchain, SiDocker, SiFastapi, SiScikitlearn,
   SiNginx, SiHtmx, SiGoogle, SiLinux, SiNumpy, SiPandas,
-  SiAmazonwebservices, SiHuawei, SiHuggingface,
+  SiAmazonwebservices, SiHuawei, SiHuggingface, SiFlask, SiPwa, SiSupabase,
+  SiSqlalchemy, SiStreamlit,
 } from 'react-icons/si';
 import {
   FaChartLine, FaWandMagicSparkles, FaMedal, FaLaptopCode, FaLanguage,
@@ -23,6 +24,7 @@ export const icons = {
   SiPostgresql, SiDjango, SiReact, SiTailwindcss, SiPytorch, SiGit,
   SiGithub, SiTensorflow, SiLangchain, SiDocker, SiFastapi, SiScikitlearn,
   SiNginx, SiHtmx, SiGoogle, SiLinux, SiNumpy, SiPandas,
-  SiAmazonwebservices, SiHuawei, SiHuggingface,
+  SiAmazonwebservices, SiHuawei, SiHuggingface, SiFlask, SiPwa, SiSupabase,
+  SiSqlalchemy, SiStreamlit,
   FaChartLine, FaWandMagicSparkles, FaMedal, FaLaptopCode, FaLanguage,
 };
