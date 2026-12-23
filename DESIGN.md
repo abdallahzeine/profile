@@ -213,11 +213,11 @@ Pill, padding 6px 14px, 13px/500, accent text, `accent 10%` fill, `accent 30%` 1
 - Footer: pinned bottom (`margin-top:auto`), 1px `rule` top border, 16px top padding, eyebrow-style tags at 40%.
 
 ### Floating dock (bottom nav)
-- Fixed bottom 24px. Desktop: centered nav dock, optional second dock bottom-left. Mobile: full-width (16px side inset), icon above 10px label.
-- Surface: ink at 90%, `backdrop-filter: blur(24px)`, radius 16px, heavy shadow, 1px white-10% border, padding 8px.
-- Items: 40×40, radius 12px, icon 20px in canvas at 80%; hover → accent.
+- Fixed bottom 24px. Desktop: centered nav dock, optional social dock bottom-left, preferences dock (translate, theme) bottom-right. Mobile: full-width (16px side inset), icon above 10px label; the last item opens a menu (social links, CV, translate, theme) that springs in from the right edge above the dock.
+- Surface: ink at 95%, `backdrop-filter: blur(24px)`, radius 16px, heavy shadow, 1px white-16% border, padding 8px. Dark mode: the exact opposite, a canvas surface with ink icons.
+- Items: 40×40, radius 12px, icon 20px in canvas at 90%; hover → light accent `#F19273` on ink, deep accent `#A8492A` on canvas (both ≥ 4.5:1).
 - Hover: scale 1.15, translateY −4px, 200ms. Tap: scale 0.95.
-- Tooltip above: accent pill, on-accent 12px/500 text, radius 8px, small arrow.
+- Tooltip above: deep accent `#A8492A` pill, on-accent 12px/500 text, radius 8px, small arrow.
 - Entrance: spring slide up from 100px + fade.
 
 ### Inline tooltip

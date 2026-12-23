@@ -213,7 +213,7 @@ const Hero = () => {
         className="absolute inset-x-0 bottom-0 h-32 z-20 pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(to bottom, oklch(from var(--color-base-100) l c h / 0), oklch(from var(--color-base-100) l c h / 1))',
+            'linear-gradient(to bottom, transparent, var(--color-base-100))',
         }}
       />
     </section>

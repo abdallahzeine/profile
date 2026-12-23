@@ -6,7 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiFileText } from 'react-icons/fi';
 import { icons } from '../lib/icons';
 import site from '../content/site.json';
+import MobileDock from './MobileDock';
 import ThemeToggle from './ThemeToggle';
+import TranslateButton from './TranslateButton';
 
 const { navLinks, socialLinks, labels } = site;
 
@@ -90,7 +92,7 @@ const Navbar = () => {
         transition={{ duration: 0.6, delay: 0.4, type: 'spring', stiffness: 100 }}
         className="fixed bottom-6 left-6 z-50 hidden md:block"
       >
-        <div data-color-mode-foreground className="flex items-center gap-1 px-2 py-2 bg-base-content/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10">
+        <div data-color-mode-foreground className="flex items-center gap-1 px-2 py-2 dock-surface rounded-2xl">
           {/* Social Links */}
           {socialLinks.map((link) => {
             const Icon = icons[link.icon];
@@ -102,7 +104,7 @@ const Navbar = () => {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative flex items-center justify-center w-10 h-10 rounded-xl text-base-100/80 hover:text-[color:var(--dock-hover-color)] transition-colors duration-200"
+                className="relative flex items-center justify-center w-10 h-10 rounded-xl text-[color:var(--dock-color)] hover:text-[color:var(--dock-hover-color)] transition-colors duration-200"
                 onMouseEnter={() => setHoveredItem(link.name)}
                 onMouseLeave={() => setHoveredItem(null)}
                 whileHover={{ scale: 1.15, y: -4 }}
@@ -117,10 +119,10 @@ const Navbar = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.8 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-primary text-primary-content text-xs font-medium rounded-lg whitespace-nowrap shadow-lg"
+                      className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-[var(--dock-tooltip)] text-primary-content text-xs font-medium rounded-lg whitespace-nowrap shadow-lg"
                     >
                       {link.name}
-                      <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-primary" />
+                      <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[color:var(--dock-tooltip)]" />
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -131,7 +133,7 @@ const Navbar = () => {
           {/* CV View */}
           <Link href="/cv">
             <motion.div
-              className="relative flex items-center justify-center w-10 h-10 rounded-xl text-base-100/80 hover:text-[color:var(--dock-hover-color)] transition-colors duration-200"
+              className="relative flex items-center justify-center w-10 h-10 rounded-xl text-[color:var(--dock-color)] hover:text-[color:var(--dock-hover-color)] transition-colors duration-200"
               onMouseEnter={() => setHoveredItem(labels.viewCV)}
               onMouseLeave={() => setHoveredItem(null)}
               whileHover={{ scale: 1.15, y: -4 }}
@@ -146,10 +148,10 @@ const Navbar = () => {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.8 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-primary text-primary-content text-xs font-medium rounded-lg whitespace-nowrap shadow-lg"
+                    className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-[var(--dock-tooltip)] text-primary-content text-xs font-medium rounded-lg whitespace-nowrap shadow-lg"
                   >
                     {labels.viewCV}
-                    <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-primary" />
+                    <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[color:var(--dock-tooltip)]" />
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -165,7 +167,7 @@ const Navbar = () => {
         transition={{ duration: 0.6, delay: 0.3, type: 'spring', stiffness: 100 }}
         className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden md:block"
       >
-        <div data-color-mode-foreground className="flex items-center gap-1 px-2 py-2 bg-base-content/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10">
+        <div data-color-mode-foreground className="flex items-center gap-1 px-2 py-2 dock-surface rounded-2xl">
           {navLinks.map((link) => {
             const Icon = icons[link.icon];
             const isHovered = hoveredItem === link.name;
@@ -175,7 +177,7 @@ const Navbar = () => {
                 key={link.name}
                 href={link.href}
                 onClick={(event) => handleSectionClick(event, link.href)}
-                className="relative flex items-center justify-center w-10 h-10 rounded-xl text-base-100/80 hover:text-[color:var(--dock-hover-color)] transition-colors duration-200"
+                className="relative flex items-center justify-center w-10 h-10 rounded-xl text-[color:var(--dock-color)] hover:text-[color:var(--dock-hover-color)] transition-colors duration-200"
                 onMouseEnter={() => setHoveredItem(link.name)}
                 onMouseLeave={() => setHoveredItem(null)}
                 whileHover={{ scale: 1.15, y: -4 }}
@@ -190,46 +192,35 @@ const Navbar = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 10, scale: 0.8 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-primary text-primary-content text-xs font-medium rounded-lg whitespace-nowrap shadow-lg"
+                      className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-[var(--dock-tooltip)] text-primary-content text-xs font-medium rounded-lg whitespace-nowrap shadow-lg"
                     >
                       {link.name}
-                      <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-primary" />
+                      <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[color:var(--dock-tooltip)]" />
                     </motion.span>
                   )}
                 </AnimatePresence>
               </motion.a>
             );
           })}
-          <ThemeToggle />
         </div>
       </motion.nav>
 
-      {/* Mobile Bottom Floating Dock */}
-      <motion.nav
+      {/* Desktop Right Preferences Dock */}
+      <motion.div
+        role="group"
+        aria-label="Preferences"
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="fixed bottom-4 left-4 right-4 z-50 md:hidden"
+        transition={{ duration: 0.6, delay: 0.4, type: 'spring', stiffness: 100 }}
+        className="fixed bottom-6 right-6 z-50 hidden md:block"
       >
-        <div data-color-mode-foreground className="flex items-center justify-around px-2 py-3 bg-base-content/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10">
-          {navLinks.map((link) => {
-            const Icon = icons[link.icon];
-            return (
-              <motion.a
-                key={link.name}
-                href={link.href}
-                onClick={(event) => handleSectionClick(event, link.href)}
-                className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 py-2 rounded-xl text-base-100/80 hover:text-[color:var(--dock-hover-color)] transition-colors duration-200"
-                whileTap={{ scale: 0.9 }}
-              >
-                <Icon className="w-5 h-5" />
-                <span className="text-[10px] font-medium">{link.name}</span>
-              </motion.a>
-            );
-          })}
-          <ThemeToggle showLabel />
+        <div data-color-mode-foreground className="flex items-center gap-1 px-2 py-2 dock-surface rounded-2xl">
+          <TranslateButton />
+          <ThemeToggle />
         </div>
-      </motion.nav>
+      </motion.div>
+
+      <MobileDock onSectionClick={handleSectionClick} />
     </>
   );
 }

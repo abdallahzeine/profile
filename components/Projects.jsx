@@ -17,7 +17,7 @@ const Projects = () => {
   const [selectedImage, setSelectedImage] = useState(null);
 
   return (
-    <section id="projects" className="relative bg-base-100 py-16 md:py-20">
+    <section id="projects" className="relative py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-4">
         {/* Section Header */}
         <motion.div

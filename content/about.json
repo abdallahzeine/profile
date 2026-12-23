@@ -137,16 +137,16 @@
     }
   ],
   "certifications": [
-    { "title": "Retrieval-Augmented Generation (RAG) with Embeddings & Vector Databases", "org": "Scrimba", "date": "Jan 2026", "accent": "bg-indigo-500" },
-    { "title": "AI Infrastructure and Operations Fundamentals", "org": "NVIDIA", "date": "Jan 2026", "accent": "bg-green-500" },
-    { "title": "IBM AI Engineering Professional Certificate", "org": "IBM", "date": "Aug 2025", "accent": "bg-blue-500" },
-    { "title": "Google Prompting Essentials", "org": "Google", "date": "Jan 2025", "accent": "bg-orange-500" },
-    { "title": "Meta Back-End Developer Certificate", "org": "Meta", "date": "Feb 2025", "accent": "bg-blue-600" }
+    { "title": "Retrieval-Augmented Generation (RAG) with Embeddings & Vector Databases", "org": "Scrimba", "date": "Jan 2026", "icon": "SiScrimba", "className": "text-[#2B283A]" },
+    { "title": "AI Infrastructure and Operations Fundamentals", "org": "NVIDIA", "date": "Jan 2026", "icon": "SiNvidia", "className": "text-[#76B900]" },
+    { "title": "IBM AI Engineering Professional Certificate", "org": "IBM", "date": "Aug 2025", "icon": "IbmLogo", "className": "text-[2.125rem] text-[#0F62FE]" },
+    { "title": "Google Prompting Essentials", "org": "Google", "date": "Jan 2025", "icon": "FcGoogle" },
+    { "title": "Meta Back-End Developer Certificate", "org": "Meta", "date": "Feb 2025", "icon": "SiMeta", "className": "text-[#0467DF]" }
   ],
   "certificationsUrl": "https://www.linkedin.com/in/abdallah-zeineelabidine/details/certifications/",
   "volunteering": [
     { "role": "Event Coordinator", "org": "IEEE CS Chapter", "logo": "/images/IEEE-CS_LogoTM-orange.png", "period": "Mar 2025 - Jun 2026" },
-    { "role": "Course Manager", "org": "Data Science Club", "logo": "/images/DSAI_logo.jpg", "period": "Oct 2024 - Jun 2025" }
+    { "role": "Course Manager", "org": "Data Science Club", "logo": "/images/DSAI_mark.png", "period": "Oct 2024 - Jun 2025" }
   ],
   "languages": [
     { "name": "Arabic", "level": "Native" },

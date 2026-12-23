@@ -3,7 +3,11 @@
 import { useSyncExternalStore } from 'react'
 import { FiMoon, FiSun } from 'react-icons/fi'
 import { colorModeStorageKey } from '../app/color-mode'
+import site from '../content/site.json'
 import { revealColorMode } from '../lib/reveal-color-mode'
+import DockButton from './DockButton'
+
+const { labels } = site
 
 const systemDarkMode = '(prefers-color-scheme: dark)'
 const colorModeChange = 'profile-color-mode-change'
@@ -56,22 +60,21 @@ function toggleColorMode() {
 
 const getServerSnapshot = () => false
 
-export default function ThemeToggle({ showLabel = false }) {
+export function useColorMode() {
   const inverse = useSyncExternalStore(subscribeToColorMode, isInverseMode, getServerSnapshot)
-  const Icon = inverse ? FiSun : FiMoon
-  const size = showLabel ? 'min-w-0 flex-1 flex-col gap-1 py-2' : 'h-10 w-10'
+  return [inverse, toggleColorMode]
+}
+
+export default function ThemeToggle() {
+  const [inverse, toggle] = useColorMode()
 
   return (
-    <button
-      type="button"
-      className={`flex items-center justify-center rounded-xl text-base-100/80 transition-colors duration-200 hover:text-[color:var(--dock-hover-color)] ${size}`}
-      aria-label="Theme: inverse dark mode"
+    <DockButton
+      icon={inverse ? FiSun : FiMoon}
+      tooltip={inverse ? labels.lightMode : labels.darkMode}
+      aria-label={labels.darkMode}
       aria-pressed={inverse}
-      title="Inverse dark mode"
-      onClick={toggleColorMode}
-    >
-      <Icon aria-hidden="true" className="h-5 w-5" />
-      {showLabel && <span className="text-[10px] font-medium">Theme</span>}
-    </button>
+      onClick={toggle}
+    />
   )
 }

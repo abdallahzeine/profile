@@ -10,6 +10,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
+      data-image-tone="original"
       className="relative overflow-hidden bg-[var(--color-accent-content)] py-14 text-base-100 md:py-16"
     >
       {/* Ambient color fields */}
@@ -24,12 +25,12 @@ const Contact = () => {
           viewport={{ once: true }}
           className="mb-10 text-center"
         >
-          <span className="cohere-eyebrow mb-6 inline-flex items-center gap-2 text-base-100/55">
+          <span data-solid className="cohere-eyebrow mb-6 inline-flex items-center gap-2 text-base-100/55">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
             Contact
           </span>
-          <h2 className="cohere-display text-4xl text-base-100 md:text-5xl">{contactInfo.heading}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-base-100/70">{contactInfo.subheading}</p>
+          <h2 data-solid className="cohere-display text-4xl text-base-100 md:text-5xl">{contactInfo.heading}</h2>
+          <p data-solid className="mx-auto mt-4 max-w-xl text-base-100/70">{contactInfo.subheading}</p>
         </motion.div>
 
         {/* Form card — white panel on the dark product band */}
@@ -38,6 +39,7 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
+          data-solid="box"
           className="overflow-hidden rounded-2xl border border-rule bg-base-100 text-base-content shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]"
         >
           <div className="grid md:grid-cols-2">

@@ -62,8 +62,22 @@
   --inverse-original-image-filter: hue-rotate(180deg) invert(1);
   --inverse-dark-image-filter: brightness(0.92) var(--inverse-original-image-filter);
   --inverse-scrollbar-color: #80786e #171613;
-  --inverse-dock-hover-color: #f1c4b5;
-  --dock-hover-color: var(--color-primary);
+
+  /* Bottom docks: ink with canvas icons, and the exact opposite in dark mode.
+     The --inverse-dock-* values are what the root inversion turns into a
+     #F4F3EE surface, #333336 icons and a dark shadow. The hover accent works
+     for both: #F19273 on ink, inverted to #A8492A on canvas. */
+  --dock-background: rgb(51 51 54 / 0.95);
+  --dock-color: rgb(244 243 238 / 0.9);
+  --dock-border: rgb(255 255 255 / 0.16);
+  --dock-shadow: rgb(0 0 0 / 0.25);
+  --dock-hover-color: #f19273;
+  --dock-tooltip: #a8492a;
+  --inverse-dock-background: rgb(13 12 7 / 0.97);
+  --inverse-dock-color: #cccccf;
+  --inverse-dock-border: rgb(204 204 207 / 0.2);
+  --inverse-dock-shadow: rgb(255 255 255 / 0.4);
+
   color-scheme: var(--page-color-scheme, light);
   filter: var(--page-filter, none);
   scrollbar-color: var(--page-scrollbar-color, revert-layer);
@@ -75,7 +89,10 @@
   --page-scrollbar-color: var(--inverse-scrollbar-color);
   --original-image-filter: var(--inverse-original-image-filter);
   --dark-image-filter: var(--inverse-dark-image-filter);
-  --dock-hover-color: var(--inverse-dock-hover-color);
+  --dock-background: var(--inverse-dock-background);
+  --dock-color: var(--inverse-dock-color);
+  --dock-border: var(--inverse-dock-border);
+  --dock-shadow: var(--inverse-dock-shadow);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -85,11 +102,14 @@
     --page-scrollbar-color: var(--inverse-scrollbar-color);
     --original-image-filter: var(--inverse-original-image-filter);
     --dark-image-filter: var(--inverse-dark-image-filter);
-    --dock-hover-color: var(--inverse-dock-hover-color);
+    --dock-background: var(--inverse-dock-background);
+    --dock-color: var(--inverse-dock-color);
+    --dock-border: var(--inverse-dock-border);
+    --dock-shadow: var(--inverse-dock-shadow);
   }
 }
 
-/* Preserve selected images and logo backings through the root inversion. */
+/* Preserve selected images, logo backings and the Contact and footer bands through the root inversion. */
 [data-image-tone="original"] {
   filter: var(--original-image-filter, none);
 }
@@ -172,6 +192,14 @@ body {
 }
 
 @layer components {
+  /* Floating bottom docks and the mobile menu */
+  .dock-surface {
+    background-color: var(--dock-background);
+    border: 1px solid var(--dock-border);
+    box-shadow: 0 25px 50px -12px var(--dock-shadow);
+    backdrop-filter: blur(24px);
+  }
+
   /* Display type — tight, carved, low weight */
   .cohere-display {
     font-family: var(--font-display);

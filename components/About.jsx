@@ -1,8 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FaGraduationCap, FaTrophy, FaWrench, FaCertificate, FaHandshake, FaArrowUpRightFromSquare, FaBriefcase, FaLanguage } from 'react-icons/fa6';
+import { FaGraduationCap, FaTrophy, FaWrench, FaAward, FaHandshake, FaArrowUpRightFromSquare, FaBriefcase, FaLanguage } from 'react-icons/fa6';
 import { icons } from '../lib/icons';
+import { useSkillsAway } from '../lib/skills-away';
+import SkillChip from './SkillChip';
 import about from '../content/about.json';
 import site from '../content/site.json';
 
@@ -68,9 +70,18 @@ const timeline = [
   })),
 ].sort((a, b) => b.start - a.start);
 
+// Skills leave this section to rain on the end of the page; when they come
+// back they pop into place one after another.
+const chipVariants = {
+  home: (i) => ({ opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 320, damping: 20, delay: i * 0.03 } }),
+  away: { opacity: 0, scale: 0.6, y: -16, transition: { duration: 0 } },
+};
+
 const About = () => {
+  const skillsAway = useSkillsAway();
+
   return (
-    <section id="about" className="relative overflow-hidden bg-base-100 py-20 md:py-24">
+    <section id="about" className="relative overflow-hidden py-20 md:py-24">
       {/* Background Decorations - Subtle */}
       <div className="pointer-events-none absolute top-0 left-0 h-full w-full overflow-hidden opacity-20">
         <div className="absolute -top-20 -right-20 h-96 w-96 rounded-full bg-primary/10 blur-[100px]"></div>
@@ -105,7 +116,7 @@ const About = () => {
         >
 
           {/* Skills */}
-          <motion.div variants={item} className="border-t border-rule py-10 md:py-12">
+          <motion.div id="skills" variants={item} className="border-t border-rule py-10 md:py-12">
             <div className="mb-8 flex items-center gap-4">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-rule text-primary">
                 <FaWrench className="text-lg" />
@@ -117,18 +128,18 @@ const About = () => {
                 <div key={category}>
                   <h4 className="cohere-eyebrow mb-4 text-base-content/45">{category}</h4>
                   <div className="flex flex-wrap gap-2">
-                    {skills.map((skill) => {
-                      const SkillIcon = icons[skill.icon];
-                      return (
-                        <span
-                          key={skill.name}
-                          className="inline-flex cursor-default items-center gap-2 rounded-lg border border-rule bg-base-100 px-3 py-2 text-sm font-medium text-base-content/80"
-                        >
-                          <span className="text-base"><SkillIcon className={skill.className} /></span>
-                          <span>{skill.name}</span>
-                        </span>
-                      );
-                    })}
+                    {skills.map((skill, i) => (
+                      <motion.span
+                        key={skill.name}
+                        custom={i}
+                        variants={chipVariants}
+                        initial={false}
+                        animate={skillsAway ? 'away' : 'home'}
+                        className="inline-flex cursor-default"
+                      >
+                        <SkillChip skill={skill} />
+                      </motion.span>
+                    ))}
                   </div>
                 </div>
               ))}
@@ -163,15 +174,7 @@ const About = () => {
                     </div>
                     {/* Entry content */}
                     <div>
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h4 className="text-lg font-medium text-base-content">{entry.title}</h4>
-                        {entry.active && (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
-                            <span className="inline-block h-1 w-1 rounded-full bg-primary" />
-                            Active
-                          </span>
-                        )}
-                      </div>
+                      <h4 className="text-lg font-medium text-base-content">{entry.title}</h4>
                       <div className="mt-0.5 text-sm text-primary/85">{entry.org}{entry.meta ? ` · ${entry.meta}` : ''}</div>
                       {entry.location && <div className="mt-0.5 text-xs text-base-content/50">{entry.location}</div>}
                       {entry.program && <div className="mt-2 text-sm text-base-content/65">{entry.program}</div>}
@@ -195,7 +198,14 @@ const About = () => {
                     </div>
                     {/* Period */}
                     <div className="md:text-right">
-                      <span className={`cohere-eyebrow text-xs ${entry.active ? 'text-primary' : 'text-base-content/45'}`}>
+                      <span
+                        className={`cohere-eyebrow text-xs ${
+                          entry.active
+                            ? 'inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-primary'
+                            : 'text-base-content/45'
+                        }`}
+                      >
+                        {entry.active && <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />}
                         {entry.period}
                       </span>
                     </div>
@@ -236,7 +246,7 @@ const About = () => {
           <motion.div variants={item} className="border-t border-rule py-9 md:py-11">
             <div className="mb-8 flex items-center gap-4">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-rule text-primary">
-                <FaCertificate className="text-lg" />
+                <FaAward className="text-lg" />
               </span>
               <h3 className="cohere-display text-2xl text-base-content md:text-3xl">{labels.certifications}</h3>
               <a
@@ -250,19 +260,24 @@ const About = () => {
               </a>
             </div>
             <div className="flex flex-col">
-              {certifications.map((cert, i) => (
-                <div
-                  key={i}
-                  className="grid items-center gap-x-4 gap-y-1 border-t border-rule py-4 first:border-t-0 sm:grid-cols-[0.625rem_1fr_auto]"
-                >
-                  <span className={`hidden h-2.5 w-2.5 rounded-full sm:block ${cert.accent}`}></span>
-                  <div>
-                    <div className="text-base font-medium text-base-content">{cert.title}</div>
-                    <div className="text-sm text-base-content/60">{cert.org}</div>
+              {certifications.map((cert, i) => {
+                const ProviderLogo = icons[cert.icon];
+                return (
+                  <div
+                    key={i}
+                    className="grid grid-cols-[2.75rem_1fr] items-center gap-x-4 gap-y-1 border-t border-rule py-4 first:border-t-0 sm:grid-cols-[2.75rem_1fr_auto]"
+                  >
+                    <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-rule text-2xl">
+                      <ProviderLogo aria-hidden="true" className={cert.className} />
+                    </span>
+                    <div>
+                      <div className="text-base font-medium text-base-content">{cert.title}</div>
+                      <div className="text-sm text-base-content/60">{cert.org}</div>
+                    </div>
+                    <div className="cohere-eyebrow col-start-2 text-xs text-base-content/45 sm:col-start-auto sm:text-right">{cert.date}</div>
                   </div>
-                  <div className="cohere-eyebrow text-xs text-base-content/45 sm:text-right">{cert.date}</div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
 

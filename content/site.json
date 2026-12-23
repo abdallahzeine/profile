@@ -28,6 +28,10 @@
   },
   "labels": {
     "viewCV": "View CV",
+    "menu": "Menu",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
+    "translate": "Translate",
     "heroSpecializing": "Specializing in",
     "heroAnd": "and",
     "aboutBadge": "About Me",
