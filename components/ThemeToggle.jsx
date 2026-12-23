@@ -3,11 +3,9 @@
 import { useSyncExternalStore } from 'react'
 import { FiMoon, FiSun } from 'react-icons/fi'
 import { colorModeStorageKey } from '../app/color-mode'
-import site from '../content/site.json'
+import { useLanguage } from '../lib/language'
 import { revealColorMode } from '../lib/reveal-color-mode'
 import DockButton from './DockButton'
-
-const { labels } = site
 
 const systemDarkMode = '(prefers-color-scheme: dark)'
 const colorModeChange = 'profile-color-mode-change'
@@ -67,6 +65,7 @@ export function useColorMode() {
 
 export default function ThemeToggle() {
   const [inverse, toggle] = useColorMode()
+  const { site: { labels } } = useLanguage()
 
   return (
     <DockButton

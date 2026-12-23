@@ -5,13 +5,12 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaMapMarkerAlt, FaFileAlt } from 'react-icons/fa';
 import { icons } from '../lib/icons';
-import site from '../content/site.json';
-import hero from '../content/hero.json';
+import { useLanguage } from '../lib/language';
 
-const { personalInfo, labels } = site;
-const { heroBadges, heroTooltips } = hero;
+const TYPING_MS = 20; // per character
 
-const TechTooltip = ({ text, items }) => {
+// prefix is a word written joined to the text, so no line can break between them.
+const TechTooltip = ({ prefix, text, items }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -20,6 +19,7 @@ const TechTooltip = ({ text, items }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
+      {prefix}
       <span className="text-primary font-medium border-b-2 border-primary/20 hover:border-primary transition-colors cursor-pointer">
         {text}
       </span>
@@ -52,51 +52,47 @@ const TechTooltip = ({ text, items }) => {
 };
 
 const Hero = () => {
-  const [displayedTitle, setDisplayedTitle] = useState('');
-  const [displayedSubtitle, setDisplayedSubtitle] = useState('');
+  const { language, site: { personalInfo, labels }, hero: { heroBadges, heroTooltips } } = useLanguage();
+  const [typed, setTyped] = useState(0);
   const [showRest, setShowRest] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
   const [isDot, setIsDot] = useState(false);
   const titleText = personalInfo.title;
   const subtitleText = personalInfo.subtitle;
-  const typingSpeed = 20; // ms per character
+  // Once typed out, a change of language shows the new text whole.
+  const displayedTitle = showRest ? titleText : titleText.slice(0, typed);
+  const displayedSubtitle = showRest ? subtitleText : subtitleText.slice(0, Math.max(0, typed - titleText.length));
 
+  // Type the title, then the subtitle. A change of language starts over.
   useEffect(() => {
-    let titleIndex = 0;
-    let subtitleIndex = 0;
+    if (showRest) return;
 
-    // Type title first
-    const titleTimer = setInterval(() => {
-      if (titleIndex < titleText.length) {
-        setDisplayedTitle(titleText.slice(0, titleIndex + 1));
-        titleIndex++;
+    const total = titleText.length + subtitleText.length;
+    let count = 0;
+    let restTimer;
+    const typingTimer = setInterval(() => {
+      if (count < total) {
+        setTyped(++count);
       } else {
-        clearInterval(titleTimer);
-        
-        // Then type subtitle
-        const subtitleTimer = setInterval(() => {
-          if (subtitleIndex < subtitleText.length) {
-            setDisplayedSubtitle(subtitleText.slice(0, subtitleIndex + 1));
-            subtitleIndex++;
-          } else {
-            clearInterval(subtitleTimer);
-            // Show rest of elements after typing finishes
-            setTimeout(() => {
-              setShowRest(true);
-              
-              // After 3 seconds of blinking, turn into a dot
-              setTimeout(() => {
-                setIsDot(true);
-                setCursorVisible(true); // Ensure it's visible when becoming a dot
-              }, 3000);
-            }, 300);
-          }
-        }, typingSpeed);
+        clearInterval(typingTimer);
+        // Show rest of elements after typing finishes
+        restTimer = setTimeout(() => setShowRest(true), 300);
       }
-    }, typingSpeed);
+    }, TYPING_MS);
 
-    return () => clearInterval(titleTimer);
-  }, [subtitleText, titleText]);
+    return () => {
+      clearInterval(typingTimer);
+      clearTimeout(restTimer);
+    };
+  }, [language, showRest, subtitleText, titleText]);
+
+  // After 3 seconds of blinking, turn into a dot
+  useEffect(() => {
+    if (!showRest) return;
+
+    const dotTimer = setTimeout(() => setIsDot(true), 3000);
+    return () => clearTimeout(dotTimer);
+  }, [showRest]);
 
   // Blinking cursor effect - stops when it becomes a dot
   useEffect(() => {
@@ -110,17 +106,16 @@ const Hero = () => {
 
   // Split title to highlight name
   const renderTitle = () => {
-    const nameStart = "Hello, I'm ".length;
-    const typed = displayedTitle;
+    const nameStart = titleText.indexOf(personalInfo.name);
     
-    if (typed.length <= nameStart) {
-      return typed;
+    if (displayedTitle.length <= nameStart) {
+      return displayedTitle;
     }
     
     return (
       <>
-        {typed.slice(0, nameStart)}
-        <span className="text-primary">{typed.slice(nameStart)}</span>
+        {displayedTitle.slice(0, nameStart)}
+        <span className="text-primary">{displayedTitle.slice(nameStart)}</span>
       </>
     );
   };
@@ -132,13 +127,13 @@ const Hero = () => {
     >
       {/* Content Layer */}
       <main className="relative z-10 min-h-screen flex items-center pt-10">
-        <div className="hero-content text-left text-base-content px-4 md:px-8 lg:px-16 w-full max-w-6xl mx-auto">
+        <div className="hero-content text-start text-base-content px-4 md:px-8 lg:px-16 w-full max-w-6xl mx-auto">
           <div className="w-full">
             {/* Quick Highlights Bar */}
               <div className="flex flex-wrap gap-3 mb-2">
                 {heroBadges.map((badge, i) => (
                   <motion.span
-                    key={badge}
+                    key={i}
                     className="px-3 py-1.5 bg-primary/15 text-primary rounded-full text-sm font-medium"
                     initial={{ opacity: 0, y: 10 }}
                     animate={showRest ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
@@ -159,8 +154,8 @@ const Hero = () => {
                 <span 
                   className={`inline-block bg-primary transition-all duration-500 ${
                     isDot 
-                      ? 'w-2 h-2 rounded-full align-baseline ml-[2px]' 
-                      : `w-[0.6em] h-[1em] align-middle ml-1 ${cursorVisible ? 'opacity-100' : 'opacity-0'}`
+                      ? 'w-2 h-2 rounded-full align-baseline ms-[2px]' 
+                      : `w-[0.6em] h-[1em] align-middle ms-1 ${cursorVisible ? 'opacity-100' : 'opacity-0'}`
                   }`} 
                 />
               </h1>
@@ -179,8 +174,9 @@ const Hero = () => {
                   text={heroTooltips.django.text}
                   items={heroTooltips.django.items}
                 />
-                {' '}{labels.heroAnd}{' '}
+                {labels.heroAnd}
                 <TechTooltip 
+                  prefix={heroTooltips.ai.prefix}
                   text={heroTooltips.ai.text}
                   items={heroTooltips.ai.items}
                 />

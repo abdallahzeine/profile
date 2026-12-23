@@ -1,0 +1,62 @@
+{
+  "personalInfo": {
+    "name": "عبدالله زين العابدين",
+    "title": "هلا، أنا عبدالله زين العابدين",
+    "subtitle": "مهندس ذكاء اصطناعي بخبرة في الـ Backend",
+    "location": "مقيم في جدة، السعودية • أرحّب بالفرص الجديدة"
+  },
+  "navLinks": {
+    "Home": { "name": "الرئيسية" },
+    "About": { "name": "نبذة عني" },
+    "Projects": { "name": "المشاريع" },
+    "Contact": { "name": "تواصل" }
+  },
+  "contactInfo": {
+    "phones": {
+      "Saudi Arabia": { "label": "السعودية" }
+    },
+    "heading": "خلّنا نتواصل!",
+    "subheading": "أرحّب بالفرص الجديدة والتعاون، وحتى لو بس حاب تسلّم.",
+    "quickMsgTitle": "رسالة سريعة",
+    "quickMsgDesc": "تفضّل الإيميل؟ اضغط الزر اللي تحت.",
+    "quickMsgBtn": "أرسل إيميل"
+  },
+  "labels": {
+    "pageTitle": "عبدالله زين العابدين | مهندس ذكاء اصطناعي",
+    "viewCV": "السيرة الذاتية",
+    "cvTitle": "السيرة الذاتية لعبدالله زين العابدين",
+    "menu": "القائمة",
+    "preferences": "التفضيلات",
+    "darkMode": "الوضع الداكن",
+    "lightMode": "الوضع الفاتح",
+    "switchLanguage": "English",
+    "heroSpecializing": "متخصص في",
+    "heroAnd": " ",
+    "aboutBadge": "نبذة عني",
+    "aboutHeading": "مسيرتي",
+    "skills": "المهارات",
+    "experience": "الخبرات",
+    "highlights": "أبرز المشاركات",
+    "certifications": "الشهادات",
+    "viewCertifications": "عرض كل الشهادات على LinkedIn",
+    "volunteering": "العمل التطوعي",
+    "languages": "اللغات",
+    "projectsBadge": "أعمالي",
+    "projectsHeading": "أبرز المشاريع",
+    "viewProject": "عرض الكود أو المشروع",
+    "viewGallery": "عرض الصور",
+    "galleryTitle": "صور {title}",
+    "screenshot": "لقطة شاشة {number} من {title}",
+    "closeGallery": "إغلاق الصور",
+    "preview": "معاينة",
+    "closePreview": "إغلاق المعاينة",
+    "contactBadge": "تواصل",
+    "direct": "تواصل مباشر",
+    "email": "الإيميل",
+    "phone": "الجوال",
+    "openToWork": "متاح لفرص جديدة",
+    "backToTop": "العودة للأعلى",
+    "secondary": "(إضافي)",
+    "rights": "جميع الحقوق محفوظة."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "projects": {
+    "FinAI": {
+      "description": "مساعد مالي يعتمد على الذكاء الاصطناعي. تطبيق «مصرفي شخصي» متكامل لإدارة الحسابات، واكتشاف العروض، واتخاذ قرارات مدروسة.",
+      "highlights": {
+        "AI-powered financial services platform for Jordanian banks with agent assistance, OTP authentication, role-based access, chat memory, and caching to reduce external API usage.": "منصة خدمات مالية بالذكاء الاصطناعي للبنوك الأردنية، فيها مساعد ذكي (agent)، وتحقق برمز OTP، وصلاحيات حسب الأدوار، وذاكرة للمحادثات، وتخزين مؤقت (caching) يقلّل استخدام الـ APIs الخارجية."
+      }
+    },
+    "QuoteX": {
+      "description": "نظام متكامل لإدارة عروض الأسعار (SaaS)، يسهّل على الشركات إعداد عروضها."
+    },
+    "Hfawa": {
+      "description": "منصة لإدارة الضيافة، ترتقي بتجربة الضيوف من خلال الحلول الرقمية.",
+      "highlights": {
+        "Charity and hospitality event scheduling system for managing Umrah and Hajj visitor events, developed for a client.": "نظام لجدولة الفعاليات الخيرية وفعاليات الضيافة، لإدارة فعاليات زوار العمرة والحج، طوّرته لأحد العملاء.",
+        "Added PWA support for install on phones, notifications, saved user state, and offline preview.": "أضفت دعم PWA للتثبيت على الجوال، والإشعارات، وحفظ حالة المستخدم، والمعاينة بدون اتصال.",
+        "Deployed the full project on a Hostinger VPS using NGINX and Docker.": "نشرت المشروع كامل على خادم VPS من Hostinger باستخدام NGINX وDocker."
+      }
+    },
+    "Facial Expression Recognition": {
+      "title": "التعرّف على تعابير الوجه",
+      "description": "مشروع تعلّم عميق يصنّف تعابير الوجه إلى 6 فئات من المشاعر باستخدام معمارية MobileNetV4."
+    },
+    "OCR Deep Learning Model": {
+      "title": "نموذج OCR بالتعلّم العميق",
+      "description": "معمارية OCR مخصّصة ومحسّنة تحل رموز CAPTCHA المعقّدة بدقة 93%.",
+      "highlights": {
+        "Designed and optimized a deep learning OCR model that achieved 93% accuracy on complex CAPTCHA examples.": "صمّمت وحسّنت نموذج OCR بالتعلّم العميق وصلت دقته إلى 93% على أمثلة CAPTCHA معقّدة."
+      }
+    },
+    "Lung Cancer MRI Classification": {
+      "title": "تصنيف سرطان الرئة من صور MRI",
+      "description": "تصنيف متعدد الفئات للأورام في صور الرنين المغناطيسي باستخدام ResNet بدقة 91%، مع مجموعات بيانات متوازنة باستخدام GAN."
+    },
+    "Arabic OCR System (Graduation Project)": {
+      "title": "نظام OCR للعربية (مشروع التخرج)",
+      "description": "نظام لرقمنة المستندات يحوّل الوثائق العربية الورقية إلى معلومات رقمية منظّمة.",
+      "highlights": {
+        "Improved VLM output accuracy with contextual guidance and document-element organization before extraction.": "حسّنت دقة مخرجات نموذج VLM بالتوجيه السياقي وتنظيم عناصر المستند قبل الاستخراج.",
+        "Used PyTorch for model development and fine-tuning, with a Streamlit demo showing how the system works.": "استخدمت PyTorch لتطوير النموذج وضبطه (fine-tuning)، مع عرض تجريبي بـ Streamlit يوضّح طريقة عمل النظام."
+      }
+    },
+    "SiraStudio": {
+      "description": "أداة لبناء السيرة الذاتية بالذكاء الاصطناعي، فيها قالب ATS مخصّص ووكيل ذكي (AI agent) مدمج لإنشاء السيرة وتعديلها مباشرةً وبسرعة.",
+      "highlights": {
+        "Improved performance and reduced token usage by 80% through cost-efficient tool-calling optimization.": "حسّنت الأداء وقلّلت استهلاك الـ tokens بنسبة 80% من خلال تحسين استدعاء الأدوات (tool calling) بتكلفة أقل."
+      }
+    },
+    "VR Interview System": {
+      "title": "نظام مقابلات VR",
+      "description": "منصة تحاكي المقابلات بالذكاء الاصطناعي، بمقابلات تبادلية وتحليل للصوت.",
+      "highlights": {
+        "Selected as the first project to be presented at my university's Job Fair Day.": "اختير ليكون أول مشروع يُعرض في يوم المعرض الوظيفي بجامعتي.",
+        "Worked as a backend team member.": "اشتغلت ضمن فريق الـ Backend.",
+        "Built with FastAPI for the AI and service layers, and LangChain for tool use, short-term memory, and agent orchestration.": "مبني بـ FastAPI لطبقتي الذكاء الاصطناعي والخدمات، وبـ LangChain لاستخدام الأدوات والذاكرة قصيرة المدى وتنسيق الوكلاء."
+      }
+    }
+  }
+}

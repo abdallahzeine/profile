@@ -123,7 +123,8 @@ const MarginFigures = () => {
   return (
     <div ref={rootRef} className="pointer-events-none absolute inset-0 overflow-hidden opacity-35" aria-hidden="true">
       {slots.map(({ left, top, size }, i) => (
-        <canvas key={i} className="absolute" style={{ left, top, width: size, height: size }} />
+        // Left to right, or the page direction would reorder formulas in Arabic.
+        <canvas key={i} dir="ltr" className="absolute" style={{ left, top, width: size, height: size }} />
       ))}
     </div>
   );

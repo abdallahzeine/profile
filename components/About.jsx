@@ -3,13 +3,10 @@
 import { motion } from 'framer-motion';
 import { FaGraduationCap, FaTrophy, FaWrench, FaAward, FaHandshake, FaArrowUpRightFromSquare, FaBriefcase, FaLanguage } from 'react-icons/fa6';
 import { icons } from '../lib/icons';
+import { useLanguage } from '../lib/language';
 import { useSkillsAway } from '../lib/skills-away';
 import SkillChip from './SkillChip';
-import about from '../content/about.json';
-import site from '../content/site.json';
-
-const { skillsData, education, experience, highlights, certifications, certificationsUrl, volunteering, languages } = about;
-const { labels } = site;
+import source from '../content/about.json';
 
 const container = {
   hidden: { opacity: 0 },
@@ -33,6 +30,7 @@ const item = {
 
 // Merge Experience + Education into a single timeline, sorted most-recent-first.
 // We only sort by start date; overlapping / "Present" entries are kept as-is.
+// Dates are read from the English source, so both languages share one order.
 const monthMap = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 const parseStartDate = (period) => {
   const start = String(period).split('-')[0].trim();
@@ -43,32 +41,41 @@ const parseStartDate = (period) => {
   return new Date(year, month, 1).getTime();
 };
 const timeline = [
-  ...experience.map((job) => ({
+  ...source.experience.map((job, index) => ({
     kind: 'experience',
+    index,
+    active: job.active,
+    start: parseStartDate(job.period),
+  })),
+  ...source.education.map((edu, index) => ({
+    kind: 'education',
+    index,
+    active: String(edu.period).includes('Present'),
+    start: parseStartDate(edu.period),
+  })),
+].sort((a, b) => b.start - a.start);
+
+const toEntry = {
+  experience: (job) => ({
     title: job.title,
     org: job.company,
     meta: job.type,
     period: job.period,
     location: job.location,
-    active: job.active,
     tags: [],
     details: job.details || [],
-    start: parseStartDate(job.period),
-  })),
-  ...education.map((edu) => ({
-    kind: 'education',
+  }),
+  education: (edu) => ({
     title: edu.degree,
     org: edu.university,
     meta: null,
     period: edu.period,
     location: edu.location || null,
-    active: String(edu.period).includes('Present'),
     tags: edu.tags,
     program: edu.program,
     details: [],
-    start: parseStartDate(edu.period),
-  })),
-].sort((a, b) => b.start - a.start);
+  }),
+};
 
 // Skills leave this section to rain on the end of the page; when they come
 // back they pop into place one after another.
@@ -79,6 +86,8 @@ const chipVariants = {
 
 const About = () => {
   const skillsAway = useSkillsAway();
+  const { about, site: { labels } } = useLanguage();
+  const { skillsData, skillCategories, highlights, certifications, certificationsUrl, volunteering, languages } = about;
 
   return (
     <section id="about" className="relative overflow-hidden py-20 md:py-24">
@@ -126,11 +135,11 @@ const About = () => {
             <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
               {Object.entries(skillsData).map(([category, skills]) => (
                 <div key={category}>
-                  <h4 className="cohere-eyebrow mb-4 text-base-content/45">{category}</h4>
+                  <h4 className="cohere-eyebrow mb-4 text-base-content/45">{skillCategories?.[category] ?? category}</h4>
                   <div className="flex flex-wrap gap-2">
                     {skills.map((skill, i) => (
                       <motion.span
-                        key={skill.name}
+                        key={i}
                         custom={i}
                         variants={chipVariants}
                         initial={false}
@@ -155,7 +164,8 @@ const About = () => {
               <h3 className="cohere-display text-2xl text-base-content md:text-3xl">{labels.experience}</h3>
             </div>
             <div className="flex flex-col">
-              {timeline.map((entry, i) => {
+              {timeline.map(({ kind, index, active }, i) => {
+                const entry = { kind, active, ...toEntry[kind](about[kind][index]) };
                 const Icon = entry.kind === 'experience' ? FaBriefcase : FaGraduationCap;
                 return (
                   <div
@@ -178,16 +188,16 @@ const About = () => {
                       <div className="mt-0.5 text-sm text-primary/85">{entry.org}{entry.meta ? ` · ${entry.meta}` : ''}</div>
                       {entry.location && <div className="mt-0.5 text-xs text-base-content/50">{entry.location}</div>}
                       {entry.program && <div className="mt-2 text-sm text-base-content/65">{entry.program}</div>}
-                      {entry.details?.map((detail) => (
-                        <p key={detail} className="mt-2 max-w-2xl text-sm leading-relaxed text-base-content/65">
+                      {entry.details?.map((detail, j) => (
+                        <p key={j} className="mt-2 max-w-2xl text-sm leading-relaxed text-base-content/65">
                           {detail}
                         </p>
                       ))}
                       {entry.tags.length > 0 && (
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
-                          {entry.tags.map((tag) => (
+                          {entry.tags.map((tag, j) => (
                             <span
-                              key={tag}
+                              key={j}
                               className="cohere-eyebrow rounded-full border border-rule px-2.5 py-1 text-[0.6875rem] text-base-content/55"
                             >
                               {tag}
@@ -197,7 +207,7 @@ const About = () => {
                       )}
                     </div>
                     {/* Period */}
-                    <div className="md:text-right">
+                    <div className="md:text-end">
                       <span
                         className={`cohere-eyebrow text-xs ${
                           entry.active
@@ -253,10 +263,10 @@ const About = () => {
                 href={certificationsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-1 text-base-content/40 transition-colors hover:text-primary"
-                title="View all certifications on LinkedIn"
+                className="ms-1 text-base-content/40 transition-colors hover:text-primary"
+                title={labels.viewCertifications}
               >
-                <FaArrowUpRightFromSquare className="text-sm" />
+                <FaArrowUpRightFromSquare className="text-sm rtl:-scale-x-100" />
               </a>
             </div>
             <div className="flex flex-col">
@@ -271,10 +281,10 @@ const About = () => {
                       <ProviderLogo aria-hidden="true" className={cert.className} />
                     </span>
                     <div>
-                      <div className="text-base font-medium text-base-content">{cert.title}</div>
+                      <div className="text-base font-medium text-base-content"><bdi>{cert.title}</bdi></div>
                       <div className="text-sm text-base-content/60">{cert.org}</div>
                     </div>
-                    <div className="cohere-eyebrow col-start-2 text-xs text-base-content/45 sm:col-start-auto sm:text-right">{cert.date}</div>
+                    <div className="cohere-eyebrow col-start-2 text-xs text-base-content/45 sm:col-start-auto sm:text-end">{cert.date}</div>
                   </div>
                 );
               })}
@@ -312,8 +322,8 @@ const About = () => {
               <h3 className="cohere-display text-2xl text-base-content md:text-3xl">{labels.languages}</h3>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {languages.map((language) => (
-                <div key={language.name} className="rounded-lg border border-rule bg-base-100 px-4 py-3">
+              {languages.map((language, i) => (
+                <div key={i} className="rounded-lg border border-rule bg-base-100 px-4 py-3">
                   <div className="font-medium text-base-content">{language.name}</div>
                   <div className="text-sm text-base-content/60">{language.level}</div>
                   {language.detail && <div className="mt-1 text-xs text-base-content/45">{language.detail}</div>}

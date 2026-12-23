@@ -1,16 +1,18 @@
-import { FiMail, FiPhone, FiArrowUp } from 'react-icons/fi';
-import site from '../content/site.json';
+'use client';
 
-const { personalInfo, contactInfo, labels } = site;
+import { FiMail, FiPhone, FiArrowUp } from 'react-icons/fi';
+import { useLanguage } from '../lib/language';
 
 const Footer = () => {
+  const { site: { personalInfo, contactInfo, labels } } = useLanguage();
+
   return (
     <footer data-image-tone="original" className="bg-[var(--color-base-content)] text-base-100">
       <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-[1fr_auto] md:items-start">
           {/* Identity */}
           <div>
-            <span data-solid className="cohere-eyebrow text-primary">Open to opportunities</span>
+            <span data-solid className="cohere-eyebrow text-primary">{labels.openToWork}</span>
             <h3 data-solid className="cohere-display mt-4 text-2xl text-base-100 md:text-3xl">{personalInfo.name}</h3>
             <p data-solid className="mt-3 max-w-md text-sm text-base-100/60">{personalInfo.location}</p>
           </div>
@@ -18,7 +20,7 @@ const Footer = () => {
           {/* Contact columns */}
           <div data-solid className="flex flex-col gap-6">
             <div>
-              <span className="cohere-eyebrow text-[0.6875rem] text-base-100/45">Email</span>
+              <span className="cohere-eyebrow text-[0.6875rem] text-base-100/45">{labels.email}</span>
               <a
                 href={`mailto:${contactInfo.email}`}
                 className="mt-1.5 block text-sm text-base-100/75 underline decoration-base-100/25 underline-offset-4 transition-colors hover:text-base-100 hover:decoration-base-100"
@@ -27,14 +29,14 @@ const Footer = () => {
               </a>
             </div>
             <div>
-              <span className="cohere-eyebrow text-[0.6875rem] text-base-100/45">Phone</span>
+              <span className="cohere-eyebrow text-[0.6875rem] text-base-100/45">{labels.phone}</span>
               {contactInfo.phones.map((phone, i) => (
                 <a
                   key={i}
                   href={phone.href}
                   className="mt-1.5 block text-sm text-base-100/75 underline decoration-base-100/25 underline-offset-4 transition-colors hover:text-base-100 hover:decoration-base-100"
                 >
-                  {phone.number} ({phone.label}){phone.secondary ? ` ${labels.secondary}` : ''}
+                  <bdi dir="ltr">{phone.number}</bdi> ({phone.label}){phone.secondary ? ` ${labels.secondary}` : ''}
                 </a>
               ))}
             </div>
@@ -52,7 +54,7 @@ const Footer = () => {
             className="inline-flex items-center gap-1.5 text-xs text-base-100/60 transition-colors hover:text-base-100"
           >
             <FiArrowUp className="text-sm" />
-            Back to top
+            {labels.backToTop}
           </a>
         </div>
       </div>

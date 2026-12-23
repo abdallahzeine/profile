@@ -5,14 +5,13 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiFileText } from 'react-icons/fi';
 import { icons } from '../lib/icons';
-import site from '../content/site.json';
+import { useLanguage } from '../lib/language';
 import MobileDock from './MobileDock';
 import ThemeToggle from './ThemeToggle';
 import TranslateButton from './TranslateButton';
 
-const { navLinks, socialLinks, labels } = site;
-
 const Navbar = () => {
+  const { site: { navLinks, socialLinks, labels } } = useLanguage();
   const [hoveredItem, setHoveredItem] = useState(null);
   const scrollFrame = useRef(null);
 
@@ -100,7 +99,7 @@ const Navbar = () => {
             
             return (
               <motion.a
-                key={link.name}
+                key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -174,7 +173,7 @@ const Navbar = () => {
             
             return (
               <motion.a
-                key={link.name}
+                key={link.href}
                 href={link.href}
                 onClick={(event) => handleSectionClick(event, link.href)}
                 className="relative flex items-center justify-center w-10 h-10 rounded-xl text-[color:var(--dock-color)] hover:text-[color:var(--dock-hover-color)] transition-colors duration-200"
@@ -205,10 +204,12 @@ const Navbar = () => {
         </div>
       </motion.nav>
 
-      {/* Desktop Right Preferences Dock */}
+      {/* Desktop Right Preferences Dock. Keeps its order in Arabic, so the
+          language button stays under the cursor after a click. */}
       <motion.div
         role="group"
-        aria-label="Preferences"
+        dir="ltr"
+        aria-label={labels.preferences}
         initial={{ y: 100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.4, type: 'spring', stiffness: 100 }}

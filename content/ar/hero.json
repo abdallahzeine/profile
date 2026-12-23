@@ -1,0 +1,11 @@
+{
+  "heroBadges": {
+    "Excellence GPA Graduate": "خريج بتقدير ممتاز",
+    "IBM AI Engineering Certified": "حاصل على شهادة IBM AI Engineering",
+    "3rd Place Fintech Rally Hackathon": "المركز الثالث في هاكاثون Fintech Rally"
+  },
+  "heroTooltips": {
+    "django": { "text": "تطوير الويب بـ Django" },
+    "ai": { "prefix": "و", "text": "نماذج الذكاء الاصطناعي" }
+  }
+}

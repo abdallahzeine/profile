@@ -63,7 +63,8 @@ const FigureBackground = () => {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="absolute inset-0 z-[1] h-full w-full opacity-60" />;
+  // Canvas text follows the page direction, which would reorder formulas in Arabic.
+  return <canvas ref={canvasRef} dir="ltr" className="absolute inset-0 z-[1] h-full w-full opacity-60" />;
 };
 
 export default FigureBackground;

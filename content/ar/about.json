@@ -1,0 +1,72 @@
+{
+  "skillCategories": {
+    "Languages": "لغات البرمجة",
+    "Frameworks & Libraries": "أطر العمل والمكتبات",
+    "AI & Data Science": "الذكاء الاصطناعي وعلم البيانات",
+    "Concepts & Knowledge": "المفاهيم والمعارف"
+  },
+  "skillsData": {
+    "Concepts & Knowledge": {
+      "API Development": { "name": "تطوير APIs" },
+      "Agent Orchestration": { "name": "تنسيق الوكلاء الأذكياء" },
+      "Context Engineering": { "name": "هندسة السياق" },
+      "Cloud Computing": { "name": "الحوسبة السحابية" }
+    }
+  },
+  "education": {
+    "BASc Data Sciences & Artificial Intelligence": {
+      "degree": "بكالوريوس علوم البيانات والذكاء الاصطناعي",
+      "university": "جامعة عمّان الأهلية",
+      "location": "عمّان، الأردن",
+      "program": "علوم البيانات والذكاء الاصطناعي",
+      "tags": { "GPA 3.67 / 4.0": "المعدل التراكمي 3.67 من 4.0" }
+    }
+  },
+  "experience": {
+    "Al Manazel Thaki": {
+      "title": "مهندس أتمتة بالذكاء الاصطناعي وتكامل الأنظمة",
+      "type": "دوام كامل",
+      "location": "جدة، السعودية",
+      "details": {
+        "Design and implement AI workflows that automate manual business processes, and deploy and integrate CCTV/DVR, network, ICT and smart-home systems for Saudi market clients, from installation through to technical support and handover.": "أصمّم وأنفّذ مسارات عمل بالذكاء الاصطناعي تؤتمت إجراءات العمل اليدوية، وأركّب وأربط أنظمة CCTV/DVR والشبكات وأنظمة ICT والمنزل الذكي لعملاء في السوق السعودي، من التركيب إلى الدعم الفني والتسليم."
+      }
+    },
+    "AI-Makers": {
+      "title": "متدرّب هندسة ذكاء اصطناعي",
+      "type": "تدريب",
+      "location": "عن بُعد",
+      "details": {
+        "Built an NL-to-SQL agent with a prompt-chained pipeline, then evaluated its generated queries and iteratively refined the system prompt with sub-agent-assisted tuning to improve output quality.": "بنيت وكيلًا ذكيًا (agent) يحوّل اللغة الطبيعية إلى SQL عبر سلسلة أوامر متتابعة (prompt chaining)، ثم قيّمت الاستعلامات اللي يولّدها، وحسّنت الـ system prompt على مراحل بمساعدة وكلاء فرعيين لرفع جودة المخرجات."
+      }
+    },
+    "Optimum Partners Global": {
+      "title": "متدرّب تطوير ذكاء اصطناعي",
+      "type": "تدريب",
+      "location": "الأردن - حضوري",
+      "details": {
+        "Completed a training program of hands-on projects using LangChain, Hugging Face, FastAPI, Flask, SQLAlchemy, PostgreSQL, and Supabase, including building a simple RAG system.": "أنهيت برنامج تدريبي قائم على مشاريع تطبيقية باستخدام LangChain وHugging Face وFastAPI وFlask وSQLAlchemy وPostgreSQL وSupabase، ومنها بناء نظام RAG بسيط.",
+        "Led the AI team on the capstone project, a bus tracking system: developed new features and reviewed and merged pull requests.": "قدت فريق الذكاء الاصطناعي في المشروع الختامي، وهو نظام لتتبّع الحافلات: طوّرت مزايا جديدة، وراجعت طلبات الدمج (pull requests) ودمجتها."
+      }
+    },
+    "Freelancer": {
+      "title": "مطوّر Full Stack",
+      "company": "مستقل",
+      "type": "عمل حر",
+      "location": "عن بُعد"
+    }
+  },
+  "highlights": {
+    "Fintech Rally": { "subtitle": "المركز الثالث • JOPACC" },
+    "Programming Contest": { "title": "مسابقة البرمجة", "subtitle": "مشاركة • AAU" },
+    "Huawei ICT Competition": { "subtitle": "مشاركة • Huawei" },
+    "Modelathon Competition": { "title": "مسابقة Modelathon", "subtitle": "مشاركة • IEEE Jordan Section" }
+  },
+  "volunteering": {
+    "Event Coordinator": { "role": "منسّق فعاليات", "org": "فرع IEEE CS" },
+    "Course Manager": { "role": "مدير الدورات", "org": "نادي علم البيانات" }
+  },
+  "languages": {
+    "Arabic": { "name": "العربية", "level": "اللغة الأم" },
+    "English": { "name": "الإنجليزية", "level": "B2 (فوق المتوسط)" }
+  }
+}

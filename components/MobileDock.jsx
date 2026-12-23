@@ -6,10 +6,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { FiFileText, FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi'
 import { LuLanguages } from 'react-icons/lu'
 import { icons } from '../lib/icons'
-import site from '../content/site.json'
+import { toggleLanguage, useLanguage } from '../lib/language'
 import { useColorMode } from './ThemeToggle'
-
-const { navLinks, socialLinks, labels } = site
 
 const surface = 'dock-surface rounded-2xl'
 const tone = 'rounded-xl text-[color:var(--dock-color)] hover:text-[color:var(--dock-hover-color)] transition-colors duration-200'
@@ -18,25 +16,31 @@ const menuItem = `flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-s
 
 const spring = { type: 'spring', stiffness: 320, damping: 26 }
 
-const menuVariants = {
-  closed: { opacity: 0, x: 24, scale: 0.9, transition: { duration: 0.18, ease: 'easeIn' } },
-  open: {
-    opacity: 1,
-    x: 0,
-    scale: 1,
-    // Bottom item first, so the menu unfolds away from its button.
-    transition: { ...spring, delayChildren: 0.04, staggerChildren: 0.05, staggerDirection: -1 },
+// x is where the menu slides in from: the screen edge its button is on.
+const slideFrom = (x) => ({
+  menu: {
+    closed: { opacity: 0, x, scale: 0.9, transition: { duration: 0.18, ease: 'easeIn' } },
+    open: {
+      opacity: 1,
+      x: 0,
+      scale: 1,
+      // Bottom item first, so the menu unfolds away from its button.
+      transition: { ...spring, delayChildren: 0.04, staggerChildren: 0.05, staggerDirection: -1 },
+    },
   },
-}
+  item: {
+    closed: { opacity: 0, x, transition: { duration: 0.15, ease: 'easeIn' } },
+    open: { opacity: 1, x: 0, transition: spring },
+  },
+})
 
-const itemVariants = {
-  closed: { opacity: 0, x: 24, transition: { duration: 0.15, ease: 'easeIn' } },
-  open: { opacity: 1, x: 0, transition: spring },
-}
+const slides = { en: slideFrom(24), ar: slideFrom(-24) }
 
 function MenuItem({ children }) {
+  const { language } = useLanguage()
+
   return (
-    <motion.li variants={itemVariants} whileTap={{ scale: 0.95 }}>
+    <motion.li variants={slides[language].item} whileTap={{ scale: 0.95 }}>
       {children}
     </motion.li>
   )
@@ -44,6 +48,7 @@ function MenuItem({ children }) {
 
 export default function MobileDock({ onSectionClick }) {
   const [open, setOpen] = useState(false)
+  const { language, otherLanguage, site: { navLinks, socialLinks, labels } } = useLanguage()
   const [inverse, toggleColorMode] = useColorMode()
   const menuRef = useRef(null)
   const buttonRef = useRef(null)
@@ -85,14 +90,14 @@ export default function MobileDock({ onSectionClick }) {
           const Icon = icons[link.icon]
           return (
             <motion.a
-              key={link.name}
+              key={link.href}
               href={link.href}
               onClick={(event) => onSectionClick(event, link.href)}
               className={dockItem}
               whileTap={{ scale: 0.9 }}
             >
               <Icon className="w-5 h-5" />
-              <span className="text-[10px] font-medium">{link.name}</span>
+              <span className="text-[10px] font-medium rtl:text-[11px]">{link.name}</span>
             </motion.a>
           )
         })}
@@ -115,7 +120,7 @@ export default function MobileDock({ onSectionClick }) {
               <MenuIcon aria-hidden="true" className="w-5 h-5" />
             </motion.span>
           </AnimatePresence>
-          <span className="text-[10px] font-medium">{labels.menu}</span>
+          <span className="text-[10px] font-medium rtl:text-[11px]">{labels.menu}</span>
         </motion.button>
       </div>
 
@@ -125,16 +130,16 @@ export default function MobileDock({ onSectionClick }) {
           <motion.ul
             ref={menuRef}
             data-color-mode-foreground
-            variants={menuVariants}
+            variants={slides[language].menu}
             initial="closed"
             animate="open"
             exit="closed"
-            className={`absolute bottom-full right-0 mb-3 w-44 origin-bottom-right p-2 ${surface}`}
+            className={`absolute bottom-full end-0 mb-3 w-44 origin-bottom-right p-2 rtl:origin-bottom-left ${surface}`}
           >
             {socialLinks.map((link) => {
               const Icon = icons[link.icon]
               return (
-                <MenuItem key={link.name}>
+                <MenuItem key={link.href}>
                   <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={close} className={menuItem}>
                     <Icon aria-hidden="true" className="w-5 h-5" />
                     {link.name}
@@ -148,11 +153,10 @@ export default function MobileDock({ onSectionClick }) {
                 {labels.viewCV}
               </Link>
             </MenuItem>
-            {/* Visual only for now: translation is not wired up yet. */}
             <MenuItem>
-              <button type="button" className={menuItem}>
+              <button type="button" lang={otherLanguage} onClick={toggleLanguage} className={menuItem}>
                 <LuLanguages aria-hidden="true" className="w-5 h-5" />
-                {labels.translate}
+                {labels.switchLanguage}
               </button>
             </MenuItem>
             <MenuItem>

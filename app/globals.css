@@ -44,7 +44,9 @@
 
 @theme {
   /* One type stack for the whole site — Space Grotesk everywhere */
-  --font-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Arabic must come before --font-latin, whose generated Arial fallback has
+     Arabic glyphs. Space Grotesk stays first for Latin words and digits. */
+  --font-sans: "Space Grotesk", var(--font-arabic), var(--font-latin), "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans);
   --font-mono: var(--font-sans);
 
@@ -179,6 +181,22 @@ body {
   color: var(--color-base-content);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* A returning Arabic visitor never sees the server-rendered English. */
+:root[data-language-pending] body {
+  visibility: hidden;
+}
+
+/* Arabic letters join, so tracking splits words apart. */
+[lang="ar"],
+[lang="ar"] * {
+  letter-spacing: 0;
+}
+
+/* Tight display leading clips Arabic dots and marks. */
+:root[lang="ar"] .cohere-display {
+  line-height: 1.4;
 }
 
 ::selection {

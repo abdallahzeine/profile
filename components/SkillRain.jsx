@@ -1,16 +1,17 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import about from '../content/about.json';
+import { useLanguage } from '../lib/language';
 import { hasRoomForRain, startSkillRain } from '../lib/skill-rain';
 import { setSkillsAway } from '../lib/skills-away';
 import SkillChip from './SkillChip';
 
-const skills = Object.values(about.skillsData).flat();
-
 // Reaching the end of the page makes the skills rain on the section this is
 // placed in. Scrolling back to the Skills section returns them there.
 const SkillRain = () => {
+  const { language, about } = useLanguage();
+  const skills = Object.values(about.skillsData).flat();
+  const cancelRef = useRef(null);
   const stageRef = useRef(null);
   const endRef = useRef(null);
 
@@ -34,6 +35,7 @@ const SkillRain = () => {
       stopRain?.();
       finish();
     };
+    cancelRef.current = cancel;
     const start = async () => {
       if (!hasRoomForRain(stage)) return;
       physics ??= import('matter-js');
@@ -69,11 +71,14 @@ const SkillRain = () => {
     };
   }, []);
 
+  // Chip sizes change with the language, so a rain in progress cannot carry on.
+  useEffect(() => () => cancelRef.current?.(), [language]);
+
   return (
     <div ref={stageRef} className="pointer-events-none absolute inset-0" aria-hidden="true">
-      {skills.map((skill) => (
+      {skills.map((skill, i) => (
         <span
-          key={skill.name}
+          key={i}
           data-skill
           className="pointer-events-auto invisible absolute left-0 top-0 inline-flex cursor-grab touch-none select-none rounded-lg shadow-[0_8px_18px_-6px_var(--dock-shadow)] active:cursor-grabbing"
         >
