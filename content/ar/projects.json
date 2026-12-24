@@ -1,5 +1,14 @@
 {
   "projects": {
+    "Safqa": {
+      "title": "صفقة",
+      "description": "كاشير بسيط للمحلات الصغيرة، بالعربي والإنجليزي. يتابع المبيعات وديون الزباين ودرج الكاش على جهاز ويندوز.",
+      "highlights": {
+        "Handles cash, card and pay-later sales with receipts, returns, customer accounts and daily reports.": "يدعم البيع بالكاش والبطاقة والآجل، مع الفواتير والمرتجعات وحسابات الزباين والتقارير اليومية.",
+        "Keeps money exact to the cent and never saves a sale twice, even if the app closes mid-payment.": "المبالغ دقيقة لآخر هللة، وما تنحفظ العملية مرتين حتى لو انقفل التطبيق أثناء الدفع.",
+        "Works fully offline, with automatic daily backups and separate owner and cashier sign-ins.": "يشتغل بدون إنترنت، مع نسخ احتياطي يومي تلقائي ودخول منفصل لصاحب المحل والكاشير."
+      }
+    },
     "FinAI": {
       "description": "مساعد مالي يعتمد على الذكاء الاصطناعي. تطبيق «مصرفي شخصي» متكامل لإدارة الحسابات، واكتشاف العروض، واتخاذ قرارات مدروسة.",
       "highlights": {
