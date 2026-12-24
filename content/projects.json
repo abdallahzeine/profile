@@ -227,8 +227,19 @@
         { "icon": "SiStreamlit", "title": "Streamlit" },
         { "icon": "SiHuggingface", "title": "Hugging Face" }
       ],
-      "image": null,
-      "gallery": [],
+      "image": "/images/projects/arabic-ocr/ocr-project.png",
+      "imageTone": "dark",
+      "galleryTone": "dark",
+      "gallery": [
+        "/images/projects/arabic-ocr/ocr-project.png",
+        "/images/projects/arabic-ocr/what-is-ocr.png",
+        "/images/projects/arabic-ocr/built-for-arabic.png",
+        "/images/projects/arabic-ocr/flatten-the-page.png",
+        "/images/projects/arabic-ocr/break-into-pieces.png",
+        "/images/projects/arabic-ocr/structured-output.png",
+        "/images/projects/arabic-ocr/searchable-pdf.png",
+        "/images/projects/arabic-ocr/results.png"
+      ],
       "link": "https://github.com/abdallahzeine/Deep-Learning-Pipeline-for-Arabic-Official-Document"
     },
     {
@@ -244,8 +255,19 @@
         { "icon": "SiDjango", "title": "Django" },
         { "icon": "SiLangchain", "title": "LangChain" }
       ],
-      "image": null,
-      "gallery": [],
+      "image": "/images/projects/sirastudio/make-your-cv.png",
+      "imageTone": "dark",
+      "galleryTone": "dark",
+      "gallery": [
+        "/images/projects/sirastudio/make-your-cv.png",
+        "/images/projects/sirastudio/type-on-the-page.png",
+        "/images/projects/sirastudio/pick-a-section.png",
+        "/images/projects/sirastudio/best-part-first.png",
+        "/images/projects/sirastudio/section-of-your-own.png",
+        "/images/projects/sirastudio/links-and-icons.png",
+        "/images/projects/sirastudio/a-version-for-every-job.png",
+        "/images/projects/sirastudio/keep-on-one-page.png"
+      ],
       "link": "https://github.com/abdallahzeine/SiraStudio"
     },
     {
