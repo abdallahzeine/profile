@@ -48,7 +48,7 @@ const Projects = () => {
               {/* Media — only rendered when the project has an image */}
               {project.image && (
                 <figure
-                  data-color-mode-image-frame={project.imageTone || undefined}
+                  data-color-mode-image-frame
                   className={`relative aspect-[16/9] cursor-pointer overflow-hidden bg-base-200 ${project.imageTone === 'original' ? 'rounded-t-[15px]' : ''}`}
                   onClick={() => project.gallery.length > 0 && setSelectedIndex(index)}
                 >
@@ -164,7 +164,7 @@ const Projects = () => {
                 {selectedProject.gallery.map((img, idx) => (
                   <div
                     key={idx}
-                    data-color-mode-image-frame={selectedProject.galleryTone || undefined}
+                    data-color-mode-image-frame
                     className="cursor-pointer overflow-hidden rounded-lg border border-rule transition-transform hover:scale-[1.02]"
                     onClick={() => setSelectedImage({ src: img, tone: selectedProject.galleryTone })}
                   >

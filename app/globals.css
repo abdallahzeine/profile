@@ -111,9 +111,15 @@
   }
 }
 
-/* Preserve selected images, logo backings and the Contact and footer bands through the root inversion. */
+/* Images, logo backings and the Contact and footer bands keep their colours through the root inversion. */
+img,
 [data-image-tone="original"] {
   filter: var(--original-image-filter, none);
+}
+
+/* Already restored by the wrapper; a second counter-filter would invert it again. */
+[data-image-tone="original"] img {
+  filter: none;
 }
 
 /* Screenshots with dark interfaces retain their dark surfaces and receive a softer grade. */
@@ -133,6 +139,7 @@ img[data-image-tone="dark"] {
   filter: none;
 }
 
+:root[data-color-mode-transition] img,
 :root[data-color-mode-transition] [data-image-tone="original"] {
   filter: none;
 }
