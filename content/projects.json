@@ -1,6 +1,35 @@
 {
   "projects": [
     {
+      "title": "Majed",
+      "priority": 3,
+      "description": "A voice assistant for events. Guests press the mic and talk, and a 3D face answers them out loud.",
+      "highlights": [
+        "Listens, thinks and answers out loud through an animated 3D face, in Arabic or English.",
+        "Runs the language model and voice on a local computer, or uses any OpenAI-compatible API.",
+        "Saves the contact details guests share to a searchable dashboard with event statistics."
+      ],
+      "tags": ["Django", "React", "Three.js", "llama.cpp", "Gemma", "TTS"],
+      "icons": [
+        { "icon": "SiPython", "title": "Python" },
+        { "icon": "SiDjango", "title": "Django" },
+        { "icon": "SiReact", "title": "React" },
+        { "icon": "SiThreedotjs", "title": "Three.js" }
+      ],
+      "image": "/images/projects/majed/banner.png",
+      "galleryTone": "dark",
+      "gallery": [
+        "/images/projects/majed/talk.png",
+        "/images/projects/majed/states.png",
+        "/images/projects/majed/arabic.png",
+        "/images/projects/majed/contacts.png",
+        "/images/projects/majed/analytics.png",
+        "/images/projects/majed/local.png",
+        "/images/projects/majed/light-dark.png"
+      ],
+      "link": "#"
+    },
+    {
       "title": "Safqa",
       "priority": 2,
       "description": "A simple till for a small shop, in Arabic and English. Tracks sales, customer debts and the cash drawer on a Windows PC.",
@@ -33,7 +62,7 @@
     },
     {
       "title": "FinAI",
-      "priority": 4,
+      "priority": 5,
       "description": "AI-Powered Fintech Assistant. Full-featured personal banker app to manage accounts, discover offers, and make informed decisions.",
       "highlights": [
         "AI-powered financial services platform for Jordanian banks with agent assistance, OTP authentication, role-based access, chat memory, and caching to reduce external API usage."
@@ -58,7 +87,7 @@
     },
     {
       "title": "QuoteX",
-      "priority": 7,
+      "priority": 8,
       "description": "Comprehensive Quote Management System (SaaS). Streamlines the quoting process for businesses.",
       "tags": ["Django", "HTMX", "JS", "PDF", "Gemini", "LangChain"],
       "icons": [
@@ -77,7 +106,7 @@
     },
     {
       "title": "Hfawa",
-      "priority": 6,
+      "priority": 7,
       "description": "Hospitality Management Platform. Elevating guest experiences through digital solutions.",
       "highlights": [
         "Charity and hospitality event scheduling system for managing Umrah and Hajj visitor events, developed for a client.",
@@ -102,7 +131,7 @@
     },
     {
       "title": "Facial Expression Recognition",
-      "priority": 9,
+      "priority": 10,
       "description": "A deep learning project for classifying facial expressions into 6 emotion categories using MobileNetV4 architecture.",
       "tags": ["PyTorch", "OpenCV", "Python", "Deep Learning"],
       "icons": [
@@ -117,7 +146,7 @@
     },
     {
       "title": "OCR Deep Learning Model",
-      "priority": 8,
+      "priority": 9,
       "description": "Custom, optimized OCR architecture solving complex CAPTCHAs with 93% accuracy.",
       "highlights": [
         "Designed and optimized a deep learning OCR model that achieved 93% accuracy on complex CAPTCHA examples."
@@ -137,7 +166,7 @@
     },
     {
       "title": "Lung Cancer MRI Classification",
-      "priority": 10,
+      "priority": 11,
       "description": "Multi-class MRI tumor classification using ResNet with 91% accuracy and GAN-balanced datasets.",
       "tags": ["PyTorch", "Python", "Matplotlib", "Numpy", "Pandas"],
       "icons": [
@@ -172,7 +201,7 @@
     },
     {
       "title": "SiraStudio",
-      "priority": 3,
+      "priority": 4,
       "description": "AI-powered CV builder with a custom ATS template and integrated AI agent for fast live CV generation and editing.",
       "highlights": [
         "Improved performance and reduced token usage by 80% through cost-efficient tool-calling optimization."
@@ -189,7 +218,7 @@
     },
     {
       "title": "VR Interview System",
-      "priority": 5,
+      "priority": 6,
       "description": "AI interview simulation platform with turn-based interviews and voice analysis.",
       "highlights": [
         "Selected as the first project to be presented at my university's Job Fair Day.",

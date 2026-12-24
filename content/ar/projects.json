@@ -1,5 +1,14 @@
 {
   "projects": {
+    "Majed": {
+      "title": "ماجد",
+      "description": "مساعد صوتي للفعاليات. الضيف يضغط المايك ويتكلم، ووجه ثلاثي الأبعاد يرد عليه بصوت.",
+      "highlights": {
+        "Listens, thinks and answers out loud through an animated 3D face, in Arabic or English.": "يسمع ويفكّر ويرد بصوت من خلال وجه ثلاثي الأبعاد متحرك، بالعربي أو الإنجليزي.",
+        "Runs the language model and voice on a local computer, or uses any OpenAI-compatible API.": "يشغّل نموذج اللغة والصوت على جهاز محلي، أو يستخدم أي API متوافق مع OpenAI.",
+        "Saves the contact details guests share to a searchable dashboard with event statistics.": "يحفظ بيانات التواصل اللي يعطيها الضيوف في لوحة تحكم فيها بحث وإحصائيات للفعالية."
+      }
+    },
     "Safqa": {
       "title": "صفقة",
       "description": "كاشير بسيط للمحلات الصغيرة، بالعربي والإنجليزي. يتابع المبيعات وديون الزباين ودرج الكاش على جهاز ويندوز.",

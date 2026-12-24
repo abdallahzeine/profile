@@ -14,7 +14,7 @@ import {
   SiNginx, SiHtmx, SiGoogle, SiLinux, SiNumpy, SiPandas,
   SiAmazonwebservices, SiHuawei, SiHuggingface, SiFlask, SiPwa, SiSupabase,
   SiSqlalchemy, SiStreamlit, SiMeta, SiNvidia, SiScrimba,
-  SiTauri, SiRust, SiSqlite,
+  SiTauri, SiRust, SiSqlite, SiThreedotjs,
 } from 'react-icons/si';
 import {
   FaChartLine, FaWandMagicSparkles, FaMedal, FaLaptopCode, FaLanguage,
@@ -42,6 +42,6 @@ export const icons = {
   SiNginx, SiHtmx, SiGoogle, SiLinux, SiNumpy, SiPandas,
   SiAmazonwebservices, SiHuawei, SiHuggingface, SiFlask, SiPwa, SiSupabase,
   SiSqlalchemy, SiStreamlit, SiMeta, SiNvidia, SiScrimba, FcGoogle, IbmLogo, SiTauri,
-  SiRust, SiSqlite,
+  SiRust, SiSqlite, SiThreedotjs,
   FaChartLine, FaWandMagicSparkles, FaMedal, FaLaptopCode, FaLanguage,
 };
