@@ -1,6 +1,38 @@
 {
   "projects": [
     {
+      "title": "MServer",
+      "priority": 4,
+      "description": "A Windows desktop app that runs Hugging Face GGUF models with llama.cpp on Modal's cloud GPUs.",
+      "highlights": [
+        "Searches Hugging Face and shows which quantizations fit on each of 11 GPU types, with estimated speed.",
+        "Deploys llama.cpp servers with OpenAI- and Anthropic-compatible APIs that sleep when idle.",
+        "Includes a playground for testing, and opens Claude Code, Codex, OpenCode or Pi with your own model."
+      ],
+      "tags": ["Tauri", "Rust", "Svelte", "llama.cpp", "Modal", "Python"],
+      "icons": [
+        { "icon": "SiTauri", "title": "Tauri" },
+        { "icon": "SiRust", "title": "Rust" },
+        { "icon": "SiSvelte", "title": "Svelte" },
+        { "icon": "SiPython", "title": "Python" },
+        { "icon": "SiHuggingface", "title": "Hugging Face" }
+      ],
+      "image": "/images/projects/mserver/run-models.png",
+      "imageTone": "dark",
+      "galleryTone": "dark",
+      "gallery": [
+        "/images/projects/mserver/run-models.png",
+        "/images/projects/mserver/files-that-fit.png",
+        "/images/projects/mserver/compare-gpus.png",
+        "/images/projects/mserver/context.png",
+        "/images/projects/mserver/mtp.png",
+        "/images/projects/mserver/playground.png",
+        "/images/projects/mserver/agents.png",
+        "/images/projects/mserver/servers.png"
+      ],
+      "link": "https://github.com/abdallahzeine/ModalServers"
+    },
+    {
       "title": "Majed",
       "priority": 3,
       "description": "A voice assistant for events. Guests press the mic and talk, and a 3D face answers them out loud.",
@@ -62,7 +94,7 @@
     },
     {
       "title": "FinAI",
-      "priority": 5,
+      "priority": 6,
       "description": "AI-Powered Fintech Assistant. Full-featured personal banker app to manage accounts, discover offers, and make informed decisions.",
       "highlights": [
         "AI-powered financial services platform for Jordanian banks with agent assistance, OTP authentication, role-based access, chat memory, and caching to reduce external API usage."
@@ -87,7 +119,7 @@
     },
     {
       "title": "QuoteX",
-      "priority": 8,
+      "priority": 9,
       "description": "Comprehensive Quote Management System (SaaS). Streamlines the quoting process for businesses.",
       "tags": ["Django", "HTMX", "JS", "PDF", "Gemini", "LangChain"],
       "icons": [
@@ -106,7 +138,7 @@
     },
     {
       "title": "Hfawa",
-      "priority": 7,
+      "priority": 8,
       "description": "Hospitality Management Platform. Elevating guest experiences through digital solutions.",
       "highlights": [
         "Charity and hospitality event scheduling system for managing Umrah and Hajj visitor events, developed for a client.",
@@ -131,7 +163,7 @@
     },
     {
       "title": "Facial Expression Recognition",
-      "priority": 10,
+      "priority": 11,
       "description": "A deep learning project for classifying facial expressions into 6 emotion categories using MobileNetV4 architecture.",
       "tags": ["PyTorch", "OpenCV", "Python", "Deep Learning"],
       "icons": [
@@ -146,7 +178,7 @@
     },
     {
       "title": "OCR Deep Learning Model",
-      "priority": 9,
+      "priority": 10,
       "description": "Custom, optimized OCR architecture solving complex CAPTCHAs with 93% accuracy.",
       "highlights": [
         "Designed and optimized a deep learning OCR model that achieved 93% accuracy on complex CAPTCHA examples."
@@ -166,7 +198,7 @@
     },
     {
       "title": "Lung Cancer MRI Classification",
-      "priority": 11,
+      "priority": 12,
       "description": "Multi-class MRI tumor classification using ResNet with 91% accuracy and GAN-balanced datasets.",
       "tags": ["PyTorch", "Python", "Matplotlib", "Numpy", "Pandas"],
       "icons": [
@@ -201,7 +233,7 @@
     },
     {
       "title": "SiraStudio",
-      "priority": 4,
+      "priority": 5,
       "description": "AI-powered CV builder with a custom ATS template and integrated AI agent for fast live CV generation and editing.",
       "highlights": [
         "Improved performance and reduced token usage by 80% through cost-efficient tool-calling optimization."
@@ -218,7 +250,7 @@
     },
     {
       "title": "VR Interview System",
-      "priority": 6,
+      "priority": 7,
       "description": "AI interview simulation platform with turn-based interviews and voice analysis.",
       "highlights": [
         "Selected as the first project to be presented at my university's Job Fair Day.",

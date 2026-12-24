@@ -1,5 +1,13 @@
 {
   "projects": {
+    "MServer": {
+      "description": "تطبيق ويندوز يشغّل نماذج GGUF من Hugging Face بـ llama.cpp على كروت الشاشة السحابية في Modal.",
+      "highlights": {
+        "Searches Hugging Face and shows which quantizations fit on each of 11 GPU types, with estimated speed.": "يبحث في Hugging Face ويوضّح أي الـ quantizations تناسب كل واحد من 11 نوع GPU، مع السرعة المتوقعة.",
+        "Deploys llama.cpp servers with OpenAI- and Anthropic-compatible APIs that sleep when idle.": "ينشر خوادم llama.cpp بواجهات API متوافقة مع OpenAI وAnthropic، وتنام وقت ما تكون خاملة.",
+        "Includes a playground for testing, and opens Claude Code, Codex, OpenCode or Pi with your own model.": "فيه playground للتجربة، ويفتح Claude Code أو Codex أو OpenCode أو Pi بنموذجك الخاص."
+      }
+    },
     "Majed": {
       "title": "ماجد",
       "description": "مساعد صوتي للفعاليات. الضيف يضغط المايك ويتكلم، ووجه ثلاثي الأبعاد يرد عليه بصوت.",
