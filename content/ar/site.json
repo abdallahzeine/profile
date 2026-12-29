@@ -7,8 +7,9 @@
   },
   "navLinks": {
     "Home": { "name": "الرئيسية" },
-    "About": { "name": "نبذة عني" },
+    "Experience": { "name": "الخبرات" },
     "Projects": { "name": "المشاريع" },
+    "About": { "name": "نبذة عني" },
     "Contact": { "name": "تواصل" }
   },
   "contactInfo": {
@@ -35,6 +36,7 @@
     "aboutBadge": "نبذة عني",
     "aboutHeading": "مسيرتي",
     "skills": "المهارات",
+    "experienceBadge": "المسار المهني",
     "experience": "الخبرات",
     "highlights": "أبرز المشاركات",
     "certifications": "الشهادات",

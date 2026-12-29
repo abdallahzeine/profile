@@ -7,8 +7,9 @@
   },
   "navLinks": [
     { "name": "Home", "href": "#home", "icon": "FiHome" },
-    { "name": "About", "href": "#about", "icon": "FiUser" },
+    { "name": "Experience", "href": "#experience", "icon": "FiBriefcase" },
     { "name": "Projects", "href": "#projects", "icon": "FiFolder" },
+    { "name": "About", "href": "#about", "icon": "FiUser" },
     { "name": "Contact", "href": "#contact", "icon": "FiMail" }
   ],
   "socialLinks": [
@@ -40,6 +41,7 @@
     "aboutBadge": "About Me",
     "aboutHeading": "My Journey",
     "skills": "Skills",
+    "experienceBadge": "Career",
     "experience": "Experience",
     "education": "Education",
     "highlights": "Highlights",

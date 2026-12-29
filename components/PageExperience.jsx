@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import About from './About';
 import Contact from './Contact';
+import Experience from './Experience';
 import FigureBackground from './FigureBackground';
 import Footer from './Footer';
 import Hero from './Hero';
@@ -43,8 +44,9 @@ const PageExperience = () => (
       <Hero />
       <div className="relative bg-base-100">
         <MarginFigures />
-        <About />
+        <Experience />
         <Projects />
+        <About />
       </div>
       <div className="relative">
         <Contact />

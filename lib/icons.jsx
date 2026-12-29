@@ -2,7 +2,7 @@
 // as strings; components resolve them through this map. Adding a new icon =
 // one import + one entry here.
 import {
-  FiHome, FiUser, FiFolder, FiMail, FiGithub, FiLinkedin,
+  FiHome, FiUser, FiBriefcase, FiFolder, FiMail, FiGithub, FiLinkedin,
   FiBarChart2, FiFileText,
 } from 'react-icons/fi';
 import { FcGoogle } from 'react-icons/fc';
@@ -34,7 +34,7 @@ const IbmLogo = GenIcon({
 });
 
 export const icons = {
-  FiHome, FiUser, FiFolder, FiMail, FiGithub, FiLinkedin,
+  FiHome, FiUser, FiBriefcase, FiFolder, FiMail, FiGithub, FiLinkedin,
   FiBarChart2, FiFileText,
   SiPython, SiJavascript, SiTypescript, SiHtml5, SiCss3, SiMysql,
   SiPostgresql, SiDjango, SiReact, SiTailwindcss, SiPytorch, SiGit,
